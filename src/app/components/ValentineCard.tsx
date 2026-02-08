@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ImageWithFallback } from './figma/ImageWithFallback';
-import { FloatingParticles } from './FloatingParticles';
-import { MemoryPhotos } from './MemoryPhotos';
-import { Heart } from 'lucide-react';
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { FloatingParticles } from "./FloatingParticles";
+import { MemoryPhotos } from "./MemoryPhotos";
+import { Heart } from "lucide-react";
+import vidSrc from "../images/valentine-video.mp4";
 
 export function ValentineCard() {
   const [isRevealed, setIsRevealed] = useState(false);
@@ -15,9 +16,7 @@ export function ValentineCard() {
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center px-4 py-8 relative">
       {/* Floating particles animation */}
-      <AnimatePresence>
-        {isRevealed && <FloatingParticles />}
-      </AnimatePresence>
+      <AnimatePresence>{isRevealed && <FloatingParticles />}</AnimatePresence>
 
       {/* Memory photos - always visible, animated on reveal */}
       <MemoryPhotos isRevealed={isRevealed} />
@@ -46,18 +45,25 @@ export function ValentineCard() {
                 transition={{ type: "spring", stiffness: 300 }}
                 className="relative w-full aspect-square rounded-[40px] overflow-hidden"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.25)',
-                  backdropFilter: 'blur(20px) saturate(180%)',
-                  WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-                  border: '1px solid rgba(255, 255, 255, 0.5)',
-                  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6)'
+                  background: "rgba(255, 255, 255, 0.25)",
+                  backdropFilter: "blur(20px) saturate(180%)",
+                  WebkitBackdropFilter: "blur(20px) saturate(180%)",
+                  border: "1px solid rgba(255, 255, 255, 0.5)",
+                  boxShadow:
+                    "0 8px 32px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6)",
                 }}
               >
-                <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1673553587445-885f2b596555?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjdXRlJTIwaGVhcnQlMjBpbGx1c3RyYXRpb24lMjB2YWxlbnRpbmUlMjBwaW5rfGVufDF8fHx8MTc3MDM2NTY3OXww&ixlib=rb-4.1.0&q=80&w=1080"
-                  alt="Valentine Heart"
-                  className="w-full h-full object-cover"
-                />
+                <video
+                  src={vidSrc}
+                  controls
+                  autoPlay
+                  muted
+                  loop
+                  className="h-full"
+                >
+                  Your browser does not support the video tag.
+                </video>
+
                 {/* Overlay gradient for better text readability */}
                 <div className="absolute inset-0 bg-gradient-to-t from-pink-200/40 to-transparent" />
               </motion.div>
@@ -69,17 +75,21 @@ export function ValentineCard() {
                 onClick={handleReveal}
                 className="relative px-12 py-5 rounded-[28px] flex items-center gap-3"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.35)',
-                  backdropFilter: 'blur(20px) saturate(180%)',
-                  WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-                  border: '1px solid rgba(255, 255, 255, 0.6)',
-                  boxShadow: '0 8px 24px rgba(255, 105, 180, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.7)'
+                  background: "rgba(255, 255, 255, 0.35)",
+                  backdropFilter: "blur(20px) saturate(180%)",
+                  WebkitBackdropFilter: "blur(20px) saturate(180%)",
+                  border: "1px solid rgba(255, 255, 255, 0.6)",
+                  boxShadow:
+                    "0 8px 24px rgba(255, 105, 180, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.7)",
                 }}
               >
                 <Heart className="w-6 h-6 text-pink-600 fill-pink-500" />
-                <span className="text-xl font-semibold text-pink-700" style={{
-                  letterSpacing: '-0.02em'
-                }}>
+                <span
+                  className="text-xl font-semibold text-pink-700"
+                  style={{
+                    letterSpacing: "-0.02em",
+                  }}
+                >
                   KLIK INI YA CANTIKK 💕
                 </span>
               </motion.button>
@@ -90,10 +100,10 @@ export function ValentineCard() {
               key="revealed"
               initial={{ opacity: 0, scale: 0.8, y: 50 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ 
-                duration: 0.8, 
+              transition={{
+                duration: 0.8,
                 ease: [0.16, 1, 0.3, 1],
-                delay: 0.2
+                delay: 0.2,
               }}
               className="flex flex-col items-center gap-6"
             >
@@ -104,19 +114,20 @@ export function ValentineCard() {
                 transition={{ duration: 0.8, delay: 0.3 }}
                 className="relative w-full rounded-[40px] p-8"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.3)',
-                  backdropFilter: 'blur(30px) saturate(180%)',
-                  WebkitBackdropFilter: 'blur(30px) saturate(180%)',
-                  border: '1.5px solid rgba(255, 255, 255, 0.6)',
-                  boxShadow: '0 12px 40px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.3)',
-                  transformStyle: 'preserve-3d'
+                  background: "rgba(255, 255, 255, 0.3)",
+                  backdropFilter: "blur(30px) saturate(180%)",
+                  WebkitBackdropFilter: "blur(30px) saturate(180%)",
+                  border: "1.5px solid rgba(255, 255, 255, 0.6)",
+
+                  transformStyle: "preserve-3d",
                 }}
               >
                 {/* Shine effect */}
-                <div 
+                <div
                   className="absolute inset-0 rounded-[40px] opacity-40 pointer-events-none"
                   style={{
-                    background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, transparent 50%)'
+                    background:
+                      "linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, transparent 50%)",
                   }}
                 />
 
@@ -129,13 +140,13 @@ export function ValentineCard() {
                   >
                     💌
                   </motion.h1>
-                  
+
                   <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.7 }}
                     className="text-2xl font-semibold text-pink-700 text-center mb-4"
-                    style={{ letterSpacing: '-0.02em' }}
+                    style={{ letterSpacing: "-0.02em" }}
                   >
                     Untuk <br />
                     Eva Agnesia Tampubolon ✨
@@ -146,26 +157,41 @@ export function ValentineCard() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.8 }}
                     className="text-base leading-relaxed text-pink-800/90 mb-6"
-                    style={{ letterSpacing: '-0.01em' }}
+                    style={{ letterSpacing: "-0.01em" }}
                   >
-                    Selamat Hari Valentine Evaaa, maaf yaaa kalau risih karna gw keseringan bilang lu cantik, yaaa lagian emang iyaa sih wkwkwk, susah ngeles. Semoga lu setelah liat ini senyum-senyum sendiri ya ato ga minimal salting kek wkwkwk
-<br /> <br /> Semoga makin sayang sama gw dan sayang terus yaa jangan stop oke? dan selalu inget ada gw klo butuh apa-apa atau gimana, karna gw seneng banget di repotin sama lu serius ini hahaha
-
-<br /> <br />Makasih juga karena dari awal sampe sekarang makin deket dan saling ngerti satu sama lain dan maaf kalau sifat gw kadang masih kek anak-anak, dan juga gw tau lu orgnya ga menye-menye dan gw malah kebalikannya, tapi gapapaa biar saling melengkapi juga, sambil belajar juga kokk ini biar ga menye manja dan sebagainya, maklumin yaaa..
-
-<br /> <br />Udah sih itu ajalah jangan panjang-panjang nanti eva cantik makin salting klo gw lanjut ngetik lagi wkwkkw.. #izin #prinsip
-<br /> <br />Ini gw ada notes keren buat lu sama ayat juga wwkwk
-
-"Tuhan tidak menjodohkan, tapi Dia mempertemukan
-→ Tuhan mempertemukan kita dengan orang-orang
-yang dari Tuhan, tapi untuk memutuskan pasangan
-hidup kita adalah keputusan kita sendiri. (Kejadian 2:23)"
-
-<br /> <br />"Ketika justru kita sangat menginginkan, tapi kita
-serahkan ke Tuhan, kalua dia memang kehendak Tuhan
-dia tidak akan hilang"
-
-<br /> <br />Tuhan memberkati lu dan semua orang yang lu sayang ya, Eva.
+                    Selamat Hari Valentine Evaaa
+                    <br />Maaf yaaa kalau risih karna gw
+                    keseringan bilang lu cantik, yaaa lagian emang iyaa sih
+                    wkwkwk, susah ngeles. Semoga lu setelah liat ini
+                    senyum-senyum sendiri ya ato ga minimal salting kek wkwkwk
+                    <br /> <br /> Semoga makin sayang sama gw dan sayang terus
+                    yaa jangan stop oke? dan harus selalu inget klo ada gw jadi klo butuh
+                    apa-apa atau gimana ya suruh gua ajaa selagi bisa, karna emg gw seneng banget di repotin sama
+                    lu hahaha
+                    <br /> <br />
+                    Makasih juga karena dari awal sampe sekarang makin deket dan
+                    saling ngerti satu sama lain dan maaf kalau sifat gw kadang
+                    masih kyk bocil, dan juga gw tau lu orgnya ga
+                    menye-menye dan gw malah kebalikannya hehe, tapi gapapaa biar
+                    saling melengkapi aja, ntar juga kebiasa kokk ini biar ga
+                    menye manja dan sebagainya, maklumin yaaa..
+                    <br /> <br />
+                    Udah sih itu ajalah jangan panjang-panjang nanti eva cantik
+                    makin salting klo gw lanjut ngetik lagi wkwkkw.. #izin
+                    #prinsip
+                    <br /> <br />
+                    Ini gw ada notes keren buat lu sama ada ayat juga wwkwk
+                    <br /> <br />
+                    "Tuhan tidak menjodohkan, tapi Dia mempertemukan → Tuhan
+                    mempertemukan kita dengan orang-orang yang dari Tuhan, tapi
+                    untuk memutuskan pasangan hidup kita adalah keputusan kita
+                    sendiri. (Kejadian 2:23)"
+                    <br /> <br />
+                    "Ketika justru kita sangat menginginkan, tapi kita serahkan
+                    ke Tuhan, kalua dia memang kehendak Tuhan dia tidak akan
+                    hilang"
+                    <br /> <br />
+                    Tuhan memberkati lu dan semua orang yang lu sayang yaa
                   </motion.p>
 
                   <motion.p
@@ -173,28 +199,24 @@ dia tidak akan hilang"
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.9 }}
                     className="text-base leading-relaxed text-pink-800/90 mb-6"
-                    style={{ letterSpacing: '-0.01em' }}
-                  >
-                  
-                  </motion.p>
+                    style={{ letterSpacing: "-0.01em" }}
+                  ></motion.p>
 
                   <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 1.0 }}
                     className="text-lg font-semibold text-pink-700 text-center"
-                    style={{ letterSpacing: '-0.02em' }}
-                  >
-                  </motion.p>
+                    style={{ letterSpacing: "-0.02em" }}
+                  ></motion.p>
 
                   <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 1.1 }}
                     className="text-base text-pink-700/80 text-center mt-4"
-                    style={{ letterSpacing: '-0.01em' }}
-                  >
-                  </motion.p>
+                    style={{ letterSpacing: "-0.01em" }}
+                  ></motion.p>
                 </div>
               </motion.div>
             </motion.div>
